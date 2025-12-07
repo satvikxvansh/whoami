@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { HiMenu, HiX } from 'react-icons/hi';
-import { useLocation, Link } from "react-router";
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
-    const location = useLocation();
+    // const location = useLocation();
     // console.log(location);
     const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -13,7 +12,7 @@ export default function Navbar() {
 
     return (
         <div className="flex justify-center mb-18">
-            <div className="backdrop-blur-md bg-purple-400/40 shadow-md fixed w-screen z-50">
+            <div className="backdrop-blur-md bg-purple-400/40 shadow-md fixed rounded-2xl mt-5 w-[70%] z-50">
                 <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
                     {/* Logo */}
                     <a href="#home">
@@ -22,20 +21,16 @@ export default function Navbar() {
 
                     {/* Desktop Links */}
                     <ul className="hidden md:flex space-x-15">
-                        <li>
-                            {(location.pathname != "") ?
-                            <Link className="text-indigo-200 font-medium hover:text-indigo-600 transition-all" to="">Home</Link> : 
-                            <a href="#home" className="text-indigo-200 font-medium hover:text-indigo-600 transition-all">Home</a>}
+                        <li> 
+                            <a href="#home" className="text-indigo-200 font-medium hover:text-indigo-600 transition-all">Home</a>
                         </li>
                         {links.map(link => (
                             <li>
-                                {(location.pathname != "/Home") ?
-                                <Link className="text-indigo-200 font-medium hover:text-indigo-600 transition-all" to="">{link}</Link> : 
-                                <a href={`#${link.toLowerCase()}`} className="text-indigo-200 font-medium hover:text-indigo-600 transition-all">{link}</a>}
+                                <a href={`#${link.toLowerCase()}`} className="text-indigo-200 font-medium hover:text-indigo-600 transition-all">{link}</a>
                             </li>
                         ))}
                         <li>
-                            <Link className="text-indigo-200 font-medium hover:text-indigo-600 transition-all" to="/Contact">Contact</Link>
+                            <a href="#contact" className="text-indigo-200 font-medium hover:text-indigo-600 transition-all">Contact</a>
                         </li>
                     </ul>
 

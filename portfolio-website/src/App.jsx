@@ -9,9 +9,11 @@ function App() {
 
   return (
     <>
-      <NavBar/>
-      <Outlet/>
-      <Footer/>
+        <NavBar />
+        <Home />
+        <div className='relative z-50'>
+          <Footer />
+        </div>
     </>
   )
 }

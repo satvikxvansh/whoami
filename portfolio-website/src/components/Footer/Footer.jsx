@@ -2,7 +2,7 @@ import { FaCode, FaEnvelope, FaEnvelopeOpen, FaEnvelopeOpenText, FaGithub, FaHom
 
 export default function Footer() {
     return (
-        <div className="bg-[#180133] flex justify-center">
+        <div className="flex justify-center">
             <footer className="w-[96%] h-[95%] rounded-lg bg-gradient-to-r from-purple-950 mb-4 to-purple-600 text-white py-10 ">
                 <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
 
@@ -20,10 +20,8 @@ export default function Footer() {
                                 <li key={item}>
                                     <a
                                         href={`#${item.toLowerCase()}`}
-                                        className={`transition-colors duration-300 ${item === 'Contact'
-                                                ? 'border-1 px-3 py-1 rounded-full shadow-md hover:bg-yellow-400'
-                                                : 'hover:text-yellow-300'
-                                            }`}
+                                        className={`transition-colors duration-300 hover:text-yellow-300
+                                            `}
                                     >
                                         {item}
                                     </a>
