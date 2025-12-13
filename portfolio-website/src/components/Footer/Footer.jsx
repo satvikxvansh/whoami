@@ -35,16 +35,16 @@ export default function Footer() {
                     <div>
                         <h3 className="text-lg font-semibold mb-4">Connect with me</h3>
                         <div className="flex space-x-6">
-                            <a href="https://github.com/satvikxvansh" className="hover:scale-110 transition-transform duration-300">
+                            <a href="https://github.com/satvikxvansh" className="hover:scale-110 transition-transform duration-300 not-last:" target="_blank" rel="noopener noreferrer">
                                 <FaGithub size={24} />
                             </a>
-                            <a href="https://linkedin.com/in/yourusername" className="hover:scale-110 transition-transform duration-300">
+                            <a href="https://linkedin.com/in/satvik-vansh" className="hover:scale-110 transition-transform duration-300" target="_blank" rel="noopener noreferrer">
                                 <FaLinkedin size={24} />
                             </a>
-                            <a href="https://twitter.com/satvikvansh" className="hover:scale-110 transition-transform duration-300">
+                            <a href="https://twitter.com/satvikvansh" className="hover:scale-110 transition-transform duration-300" target="_blank" rel="noopener noreferrer">
                                 <FaTwitter size={24} />
                             </a>
-                            <a href="mailto:satvikvansh@gmail.com" className="hover:scale-110 transition-transform duration-300">
+                            <a href="mailto:satvikvansh@gmail.com" className="hover:scale-110 transition-transform duration-300" target="_blank" rel="noopener noreferrer">
                                 <FaEnvelope size={24}/>
                             </a>
                         </div>

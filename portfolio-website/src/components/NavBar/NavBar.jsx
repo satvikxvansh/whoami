@@ -12,7 +12,7 @@ export default function Navbar() {
 
     return (
         <div className="flex justify-center mb-18">
-            <div className="backdrop-blur-md bg-purple-400/40 shadow-md fixed rounded-2xl mt-5 w-[70%] z-50">
+            <div className="backdrop-blur-md bg-purple-400/20 shadow-md fixed rounded-2xl mt-5 w-[70%] z-50">
                 <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
                     {/* Logo */}
                     <a href="#home">

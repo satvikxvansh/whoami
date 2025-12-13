@@ -5,11 +5,18 @@ import { CiGlobe } from 'react-icons/ci'
 import { FaGithub } from 'react-icons/fa'
 
 import TextCursor from '../TextCursor';
+import ShinyText from '../ShinyText';
+import GradientText from '../GradientText';
+
+
 // import { BorderBeam } from "../ui/border-beam"
 import { ShineBorder } from '../ui/shine-border';
 
 
 function Home() {
+  const handleAnimationComplete = () => {
+    console.log('Animation completed!');
+  };
   const lang = [
     { id: 1, content: "C++", src: "/c++.webp" },
     { id: 1, content: "C", src: "/c.webp" },
@@ -38,29 +45,37 @@ function Home() {
   return (
     <>
       <div id="home" className="mt-4 flex justify-evenly">
-        {/* <div className='z-1 ml-10 flex flex-2 justify-center items-center'>
+        {/*<div className='z-1 ml-10 flex flex-2 justify-center items-center'>
           <div className="w-[85%] h-[85%] bg-linear-[160deg] from-purple-950 from-5% via-purple-600 via-50% to-pink-300 to-90% rounded-4xl">
-          </div>
-        </div> */}
+          </div> 
+        </div>*/}
 
         <div className="z-1 flex justify-center items-center content-center h-[90vh] flex-3">
 
           <div className="flex flex-col justify-center">
             <div>
-              <h1 className="lg:text-6xl md:text-5xl xl:text-8xl  font-bold pb-3 bg-linear-[160deg] from-purple-950 from-5% via-purple-600 via-50% to-pink-300 to-90% inline-block text-transparent bg-clip-text">Hi!<br />This is  Satvik Vansh<span className="text-yellow-300">.</span></h1>
+              {/* <GradientText
+                colors={["#3c0366", "#fda5d5", "#3c0366", "#fda5d5", "#3c0366"]}
+                animationSpeed={2}
+                showBorder={false}
+                className="font-bold text-8xl"
+              >
+                This is Satvik Vansh
+              </GradientText> */}
+              <h1 className="lg:text-6xl md:text-5xl xl:text-8xl font-bold pb-3 bg-linear-[160deg] from-purple-950 from-5% via-purple-600 via-50% to-pink-300 to-90% inline-block text-transparent bg-clip-text">Hi!<br />This is  Satvik Vansh<span className="text-yellow-300 text-8xl">.</span>
+              </h1>
             </div>
             <div className="flex items-center">
-              <p className="bg-linear-[160deg] from-gray-50 to-gray-400 inline-block text-transparent bg-clip-text text-xl text-l font-light">Full Stack Developer with expertise in <span className='font-medium'>React.js, Node.js, and responsive <br />UI design</span>. Specializing in scalable web solutions and available for hire for <br />challenging development roles.
+              <p className="bg-linear-[160deg] from-gray-50 to-gray-400 inline-block text-transparent bg-clip-text text-xl text-l font-light">Full Stack Developer with expertise in <span className='font-medium'>React.js, Node.js, and responsive UI design</span>. <br />Specializing in scalable web solutions and available for hire for challenging development roles.
               </p>
             </div>
-            <div className="pt-10 flex">
-              <button id='resume' className="relative overflow-hidden p-3 mr-5 rounded-sm bg-purple-900 text-white font-medium hover:bg-purple-500 transition-all duration-200 hover:shadow-xl shadow-purple-400/50">Find my Resume
-              <ShineBorder shineColor={["#A07CFE", "#FE8FB5", "#FFBE7B"]} />
-              </button>
-
-              <button className="relative text-purple-500 p-2 ml-3 cursor-pointer rounded-sm border-purple-900 border-1 font-medium transition-colors duration-200 hover:bg-purple-900">Contact Me
+            <div className="pt-10 flex justify-center">
+              <a id='resume' className="relative overflow-hidden p-3 mr-5 rounded-sm bg-purple-900 text-white font-medium hover:bg-purple-500 transition-all duration-200 hover:shadow-lg shadow-purple-400/50" href='https://drive.google.com/file/d/1LeLq59Uku58oaQ9z7X1FJZSOr1KH2xgr/view?usp=drive_link' target="_blank" rel="noopener noreferrer">Find my Resume
+                <ShineBorder shineColor={["#A07CFE", "#FE8FB5", "#FFBE7B"]} />
+              </a>
+              <a href="#contact" className="relative flex items-center text-purple-500 p-2 ml-3 cursor-pointer rounded-sm border-purple-900 border-1 font-medium transition-colors duration-200 hover:bg-purple-900">Contact Me
                 {/* <ShineBorder shineColor={["#A07CFE", "#FE8FB5", "#FFBE7B"]} /> */}
-              </button>
+              </a>
 
             </div>
           </div>
@@ -145,7 +160,7 @@ function Home() {
               <h1 className='px-10 bg-linear-to-r from-purple-800/50 to-pink-300/0 text-7xl font-bold text-purple-500'>Projects<span className="text-yellow-300">.</span></h1>
             </div>
             <div className='z-1 flex justify-center m-5'>
-              <p className="bg-linear-[160deg] from-gray-50 to-gray-400 inline-block text-transparent bg-clip-text text-xl text-l font-light">My projects based on <span className='font-medium'>Web Development</span><span className="text-yellow-300">.</span></p>
+              <p className="bg-linear-[160deg] from-gray-50 to-gray-400 inline-block text-transparent bg-clip-text text-xl text-l font-light">My projects and previous works based on <span className='font-medium'>Web Development</span><span className="text-yellow-300">.</span></p>
             </div>
           </div>
 
@@ -229,14 +244,14 @@ function Home() {
       </div>
 
       {/* Contact Me Section */}
-      <div  id="contact" className='relative z-1'>
+      <div id="contact" className='relative z-1'>
         <div className='mt-20 flex flex-col justify-center items-center'>
           <div className=' flex justify-center'>
             <div className=' bg-purple-500 w-3 rounded-sm drop-shadow-lg drop-shadow-purple-400/70'></div>
             <h1 className='px-10 bg-linear-to-r from-purple-800/50 to-pink-300/0 text-7xl font-bold text-purple-500'>Contact Me<span className="text-yellow-300">.</span></h1>
           </div>
           <div className='flex justify-center m-5 mb-0'>
-            <p className="bg-linear-[160deg] from-gray-50 to-gray-400 inline-block text-transparent bg-clip-text text-xl text-l font-light">My projects based on <span className='font-medium'>Web Development</span><span className="text-yellow-300">.</span></p>
+            <p className="bg-linear-[160deg] from-gray-50 to-gray-400 inline-block text-transparent bg-clip-text text-xl text-l font-light">Get in <span className='font-medium'>Touch</span><span className="text-yellow-300">.</span></p>
           </div>
         </div>
 
