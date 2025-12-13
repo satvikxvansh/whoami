@@ -1,5 +1,3 @@
-// 180133
-
 import SpotlightCard from '../SpotlightCard';
 import './Home.css'
 import { CursorTooltip } from "../Tooltip";
@@ -13,28 +11,28 @@ import { ShineBorder } from '../ui/shine-border';
 
 function Home() {
   const lang = [
-    { id: 1, content: "C++", src: "../../public/c++.webp" },
-    { id: 1, content: "C", src: "../../public/c.webp" },
-    { id: 2, content: "Python", src: "../../public/py.webp" },
-    { id: 3, content: "JavaScript", src: "../../public/js.webp" },
-    { id: 4, content: "Java", src: "../../public/java.webp" },
-    { id: 5, content: "Typescript", src: "../../public/typ.webp" },
+    { id: 1, content: "C++", src: "/c++.webp" },
+    { id: 1, content: "C", src: "/c.webp" },
+    { id: 2, content: "Python", src: "/py.webp" },
+    { id: 3, content: "JavaScript", src: "/js.webp" },
+    { id: 4, content: "Java", src: "/java.webp" },
+    { id: 5, content: "Typescript", src: "/typ.webp" },
   ];
   const Frontend = [
-    { id: 1, content: "HTML", src: "../../public/html.webp" },
-    { id: 1, content: "CSS", src: "../../public/css3.png" },
-    { id: 2, content: "Tailwind", src: "../../public/tailwind.webp" },
-    { id: 3, content: "React", src: "../../public/react.webp" },
-    { id: 4, content: "NextJS", src: "../../public/next.webp" },
+    { id: 1, content: "HTML", src: "/html.webp" },
+    { id: 1, content: "CSS", src: "/css3.png" },
+    { id: 2, content: "Tailwind", src: "/tailwind.webp" },
+    { id: 3, content: "React", src: "/react.webp" },
+    { id: 4, content: "NextJS", src: "/next.webp" },
   ];
   const Backend = [
-    { id: 1, content: "node.js", src: "../../public/node.webp" },
-    { id: 1, content: "ExpressJS", src: "../../public/express.png" },
-    { id: 2, content: "MongoDB", src: "../../public/mongo.webp" },
+    { id: 1, content: "node.js", src: "/node.webp" },
+    { id: 1, content: "ExpressJS", src: "/express.png" },
+    { id: 2, content: "MongoDB", src: "/mongo.webp" },
   ];
   const tools = [
-    { id: 1, content: "Git", src: "../../public/git.webp" },
-    { id: 1, content: "GitHub", src: "../../public/github.webp" },
+    { id: 1, content: "Git", src: "/git.webp" },
+    { id: 1, content: "GitHub", src: "/github.webp" },
   ];
 
   return (
@@ -128,7 +126,7 @@ function Home() {
                 </div>
               ))}
               <CursorTooltip content="VS Code">
-                <div className='mr-12 w-22 h-22'><img className='h-full w-full object-cover rounded-xl' src={"../../public/vs.jpg"} alt="" /></div>
+                <div className='mr-12 w-22 h-22'><img className='h-full w-full object-cover rounded-xl' src={"/vs.jpg"} alt="" /></div>
               </CursorTooltip>
             </div>
             <div className='ml-2'>
@@ -185,7 +183,7 @@ function Home() {
                 </div>
               </div>
               <div className=' flex-2 ml-0 m-5'>
-                <img src={"../../public/pr2.png"} className='h-full object-fill rounded-3xl shadow-xl/20' />
+                <img src={"/pr2.png"} className='h-full object-fill rounded-3xl shadow-xl/20' />
               </div>
             </SpotlightCard>
 
@@ -221,7 +219,7 @@ function Home() {
                 </div>
               </div>
               <div className=' flex-2 ml-0 m-5'>
-                <img src={"../../public/pr1.png"} className='h-full object-cover rounded-3xl shadow-xl/20' />
+                <img src={"/pr1.png"} className='h-full object-cover rounded-3xl shadow-xl/20' />
               </div>
             </SpotlightCard>
           </div>
