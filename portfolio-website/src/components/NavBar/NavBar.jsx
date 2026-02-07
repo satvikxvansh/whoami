@@ -15,14 +15,14 @@ export default function Navbar() {
             <div className="backdrop-blur-md bg-purple-400/20 shadow-md fixed rounded-2xl mt-5 w-[70%] z-50">
                 <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
                     {/* Logo */}
-                    <a href="#home">
+                    <a href="#top">
                      <div className="text-2xl font-bold text-indigo-600">Satvik Vansh<span className="text-yellow-400">.</span></div>
                     </a>
 
                     {/* Desktop Links */}
                     <ul className="hidden md:flex space-x-15">
                         <li> 
-                            <a href="#home" className="text-indigo-200 font-medium hover:text-indigo-600 transition-all">Home</a>
+                            <a href="#top" className="text-indigo-200 font-medium hover:text-indigo-600 transition-all">Home</a>
                         </li>
                         {links.map(link => (
                             <li>

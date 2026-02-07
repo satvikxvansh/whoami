@@ -3,8 +3,9 @@ import './Home.css'
 import { CursorTooltip } from "../Tooltip";
 import { CiGlobe } from 'react-icons/ci'
 import { FaGithub } from 'react-icons/fa'
-
+import { useRef } from 'react';
 import TextCursor from '../TextCursor';
+import emailjs from '@emailjs/browser';
 import ShinyText from '../ShinyText';
 import GradientText from '../GradientText';
 
@@ -42,6 +43,25 @@ function Home() {
     { id: 1, content: "GitHub", src: "/github.webp" },
   ];
 
+  const form = useRef();
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    emailjs.sendForm('service_claubwb', 'template_s4hpigh', form.current, {
+        publicKey: 'npOX6pG8evuEOi1eN',
+      })
+      .then(
+        () => {
+          console.log('SUCCESS!');
+          console.log(form);
+        },
+        (error) => {
+          console.log('FAILED...', error.text);
+        },
+      );
+  };
+
   return (
     <>
       <div id="home" className="mt-4 flex justify-evenly">
@@ -70,7 +90,7 @@ function Home() {
               </p>
             </div>
             <div className="pt-10 flex justify-center">
-              <a id='resume' className="relative overflow-hidden p-3 mr-5 rounded-sm bg-purple-900 text-white font-medium hover:bg-purple-500 transition-all duration-200 hover:shadow-lg shadow-purple-400/50" href='https://drive.google.com/file/d/1LeLq59Uku58oaQ9z7X1FJZSOr1KH2xgr/view?usp=drive_link' target="_blank" rel="noopener noreferrer">Find my Resume
+              <a id='resume' className="relative overflow-hidden p-3 mr-5 rounded-sm bg-purple-900 text-white font-medium hover:bg-purple-500 transition-all duration-200 hover:shadow-lg shadow-purple-400/50 shadow-custom-top" href='https://drive.google.com/file/d/1LeLq59Uku58oaQ9z7X1FJZSOr1KH2xgr/view?usp=drive_link' target="_blank" rel="noopener noreferrer">Find my Resume
                 <ShineBorder shineColor={["#A07CFE", "#FE8FB5", "#FFBE7B"]} />
               </a>
               <a href="#contact" className="relative flex items-center text-purple-500 p-2 ml-3 cursor-pointer rounded-sm border-purple-900 border-1 font-medium transition-colors duration-200 hover:bg-purple-900">Contact Me
@@ -191,10 +211,14 @@ function Home() {
                       <span>GitHub</span>
                     </button>
                   </a>
-                  <button className="mr-5 inline-flex items-center gap-2 px-6 py-3 bg-gray-500 text-black font-semibold rounded-lg shadow-lg ">
-                    <CiGlobe />
-                    <span>Live</span>
-                  </button>
+                  <a href="https://visualizegraphs.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    <button className="mr-5 inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-gray-300 text-black font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gray-500/50 cursor-pointer">
+                      <CiGlobe />
+                      <span>Live</span>
+                    </button>
+                  </a>
                 </div>
               </div>
               <div className=' flex-2 ml-0 m-5'>
@@ -268,12 +292,13 @@ function Home() {
                 Have a question or want to work together? Drop a message below.
               </p>
 
-              <form className="space-y-4">
+              <form onSubmit={sendEmail} ref = {form} className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-1">
                     Name
                   </label>
                   <input
+                    name="name"
                     type="text"
                     placeholder="Your name"
                     className="w-full px-4 py-2.5 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
@@ -285,6 +310,7 @@ function Home() {
                     Email
                   </label>
                   <input
+                    name="email"
                     type="email"
                     placeholder="you@example.com"
                     className="w-full px-4 py-2.5 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
@@ -296,6 +322,7 @@ function Home() {
                     Message
                   </label>
                   <textarea
+                    name="message"
                     rows="4"
                     placeholder="Write your message..."
                     className="w-full px-4 py-2.5 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition resize-none"
