@@ -2,28 +2,27 @@ import { FaCode, FaEnvelope, FaEnvelopeOpen, FaEnvelopeOpenText, FaGithub, FaHom
 
 export default function Footer() {
     return (
-        <div className="flex justify-center">
-            <footer className="w-[96%] h-[95%] rounded-lg bg-gradient-to-r from-purple-950 mb-4 to-purple-600 text-white py-10 ">
-                <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="flex justify-center font-inter">
+            <footer className="w-full h-[95%]  bg-[#0a0a0a] text-white py-10">
+                <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10 ">
 
-                    {/* Logo & Tagline */}
                     <div>
-                        <h2 className="text-2xl font-bold mb-2">Satvik Vansh<span className="text-yellow-300">.</span></h2>
+                        <h2 className="text-2xl font-bold font-inter mb-2">Satvik Vansh<span className="text-yellow-300">.</span></h2>
                         <p className="opacity-80">Crafting clean & creative web experiences.</p>
                     </div>
 
                     {/* Quick Links */}
                     <div>
-                        <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
+                        <h3 className="text-lg font-semibold font-inter mb-4">Quick Links</h3>
                         <ul className="space-y-2">
                             {['Home', 'About', 'Projects', 'Contact'].map((item) => (
                                 <li key={item}>
                                     <a
                                         href={`#${item.toLowerCase()}`}
-                                        className={`transition-colors duration-300 hover:text-yellow-300
+                                        className={`transition-colors font-space duration-300 hover:text-green-400
                                             `}
                                     >
-                                        {item}
+                                        {item.toUpperCase()}
                                     </a>
                                 </li>
                             ))}

@@ -2,14 +2,9 @@ import * as React from "react"
 
 import { cn } from "../lib/utils"
 
-/**
- * Shine Border
- *
- * An animated background border effect component with configurable properties.
- */
 export function ShineBorder({
-  borderWidth = 1,
-  duration = 14,
+  borderWidth = 0.5,
+  duration = 20,
   shineColor = "#000000",
   className,
   style,
