@@ -39,7 +39,7 @@ const SpotlightCard = ({ children, className = '', spotlightColor = 'rgba(255, 2
       onBlur={handleBlur}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative flex flex-row rounded-4xl ${className}`}
+      className={`relative flex flex-row rounded-4xl ${className} bg-[#120F17]/10`}
     >
       <div
         className="rounded-4xl pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out"

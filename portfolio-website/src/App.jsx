@@ -10,6 +10,7 @@ import {
   useReducedMotion,
   useInView,
 } from "framer-motion";
+import emailjs from '@emailjs/browser';
 import { CiGlobe } from 'react-icons/ci'
 import { FaGithub } from 'react-icons/fa'
 import TerminalCard from './components/TerminalCard';
@@ -17,9 +18,6 @@ import { CursorTooltip } from './components/Tooltip';
 import BorderGlow from './components/BorderGlow';
 import SpotlightCard from './components/SpotlightCard';
 
-/* ==========================================================================
-   1. CONTENT — edit this object to personalize the site
-   ========================================================================== */
 const DATA = {
   name: "Satvik Vansh",
   role: "Senior Software Engineer",
@@ -31,9 +29,9 @@ const DATA = {
     "delightful interfaces.",
     "systems at scale.",
   ],
-  email: "hello@alexrivera.dev",
-  location: "San Francisco, CA",
-  resumeUrl: "#",
+  email: "satvikvansh@gmail.com",
+  location: "Varanasi, IND",
+  resumeUrl: "https://drive.google.com/file/d/1LeLq59Uku58oaQ9z7X1FJZSOr1KH2xgr/view?usp=drive_link",
   socials: [
     { label: "GitHub", href: "https://github.com/satvikxvansh", handle: "@satvikxvansh" },
     { label: "LinkedIn", href: "https://linkedin.com/satvik-vansh", handle: "/in/satvik-vansh" },
@@ -41,15 +39,15 @@ const DATA = {
     { label: "Read.cv", href: "https://drive.google.com/file/d/1LeLq59Uku58oaQ9z7X1FJZSOr1KH2xgr/view?usp=drive_link", handle: "/satvikxvansh" },
   ],
   about: [
-    "Full-stack engineer with 6+ years designing and shipping scalable systems that serve millions of users.",
-    "I specialize in React, Node.js, and cloud-native architecture — turning ambiguous problems into fast, reliable, well-crafted products.",
+    "Full-stack engineer with 1+ years designing and shipping scalable systems.",
+    "I specialize in React, Node.js, and DSA — turning ambiguous problems into fast, reliable, well-crafted products.",
     "I care deeply about performance, developer experience, and the small details that make software feel effortless.",
   ],
   stats: [
-    { value: "6+", label: "Years shipping" },
-    { value: "40M+", label: "Users served" },
-    { value: "99.98%", label: "Uptime held" },
-    { value: "120+", label: "PRs / quarter" },
+    { value: "3+", label: "Years learning" },
+    { value: "900+", label: "DSA Problems Solved" },
+    { value: "1000+", label: "Hours of Learning" },
+    { value: "2+", label: "Full-Stack Projects" },
   ],
   skills: [
     {
@@ -73,80 +71,40 @@ const DATA = {
       items: ["Data Structures & Algorithms", "Operating Systems", "DBMS  ", "OOP", "System Design", "Computer Networks"],
     },
   ],
-  projects: [
-    {
-      title: "Helios Analytics",
-      blurb:
-        "Real-time analytics platform ingesting 2B events/day with sub-second dashboards.",
-      stack: ["Next.js", "Go", "ClickHouse", "Kafka"],
-      demo: "#",
-      code: "#",
-      accentFrom: "#3B82F6",
-      accentTo: "#8B5CF6",
-    },
-    {
-      title: "Nimbus Deploy",
-      blurb:
-        "One-click infra platform that cut deploy times from 40 minutes to 90 seconds.",
-      stack: ["React", "Node.js", "Terraform", "AWS"],
-      demo: "#",
-      code: "#",
-      accentFrom: "#10B981",
-      accentTo: "#3B82F6",
-    },
-    {
-      title: "Loom Editor",
-      blurb:
-        "Collaborative rich-text editor with CRDT sync and offline-first support.",
-      stack: ["TypeScript", "WebSockets", "Yjs", "Postgres"],
-      demo: "#",
-      code: "#",
-      accentFrom: "#F59E0B",
-      accentTo: "#EF4444",
-    },
-    {
-      title: "Atlas Search",
-      blurb:
-        "Semantic search engine over 50M docs with 30ms p99 vector retrieval.",
-      stack: ["Python", "FastAPI", "pgvector", "Redis"],
-      demo: "#",
-      code: "#",
-      accentFrom: "#8B5CF6",
-      accentTo: "#EC4899",
-    },
-  ],
   experience: [
     {
-      role: "Senior Software Engineer",
-      company: "Vercel",
+      role: "Bachelor of Technology · Electronics & Communication Engineering",
+      company: "Birla Institute of Technology, Mesra",
       period: "2023 — Present",
       points: [
-        "Led the rebuild of the edge analytics pipeline, cutting query latency by 62%.",
-        "Mentored 4 engineers and owned the frontend performance roadmap.",
+        "Final Year Undergraduate (Batch of 2027)",
+        "Building a strong foundation in Data Structures & Algorithms, Operating Systems, DBMS, Computer Networks, and Object-Oriented Programming.",
       ],
     },
     {
-      role: "Software Engineer",
-      company: "Stripe",
-      period: "2021 — 2023",
+      role: "Software Development Journey",
+      company: "",
+      period: "2023 — Present",
       points: [
-        "Shipped the payments retry engine recovering $18M+ in annual revenue.",
-        "Drove adoption of typed API clients across 12 internal teams.",
+        "Solved 900+ DSA & Competitive Programming problems across major coding platforms.",
+        "Participated in 50+ coding contests, strengthening problem-solving and algorithmic thinking.",
+        "LeetCode Rating: 1840",
+        "Codeforces Rating: 1207"
       ],
     },
     {
-      role: "Software Engineer",
-      company: "Airbnb",
-      period: "2019 — 2021",
+      role: "Building Software",
+      company: "",
+      period: "2024 — Present",
       points: [
-        "Built the host onboarding funnel, lifting activation by 14%.",
-        "Migrated a legacy monolith service to a resilient microservice.",
+        "Developing full-stack web applications with the MERN stack.",
+        "Exploring Low-Level Design, backend architecture, and scalable systems while preparing for Software Engineering roles.",
       ],
     },
   ],
-  // Faux contribution/activity data — wire up to real APIs when ready.
+
   github: {
-    handle: "alexrivera",
+    handle: "satvikxvansh",
     stats: [
       { value: "1.2k", label: "Contributions this year" },
       { value: "148", label: "Repositories" },
@@ -154,7 +112,7 @@ const DATA = {
     ],
   },
   leetcode: {
-    handle: "alexrivera",
+    handle: "satvikxvansh",
     solved: 742,
     total: 3200,
     breakdown: [
@@ -219,8 +177,6 @@ function seeded(seed) {
   if (s <= 0) s += 2147483646;
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
-
-
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -322,7 +278,7 @@ function Preloader({ onDone }) {
     }
     let raf;
     const start = performance.now();
-    const duration = 1500;
+    const duration = 2000;
     const tick = (now) => {
       const p = Math.min(1, (now - start) / duration);
       // easeOutExpo
@@ -527,7 +483,7 @@ function Hero({ ready }) {
     <section
       id="home"
       ref={sectionRef}
-      className="hero"
+      className="hero border-b-1 border-gray-500/20"
       onMouseMove={onMove}
       aria-label="Introduction"
     >
@@ -549,14 +505,14 @@ function Hero({ ready }) {
 
       <motion.div className="items-center justify-center gap-10 md:gap-16 w-full grid md:grid-cols-2 max-w-[85%]">
         <motion.div
-          className="hero-content  relative z-[2] max-w-[620px] text-left flex-1"
+          className="hero-content relative z-[2] max-w-[620px] text-left flex-1"
           style={{ opacity: reduce ? 1 : heroFade }}
           variants={container}
           initial="hidden"
           animate={ready ? "show" : "hidden"}
         >
           <motion.p className="hero-eyebrow" variants={item}>
-            <span className="pulse-dot" /> Available for SDE internships & roles — {DATA.location}
+            <span className="pulse-dot" /> Available for SDE internships & roles
           </motion.p>
 
           <motion.h1 className="hero-title font-bold text-[clamp(48px,9vw,96px)] leading-[0.98] tracking-[-0.045em] bg-[linear-gradient(180deg,#fff_30%,#b8b8be)] bg-clip-text text-transparent" variants={item}>
@@ -606,9 +562,15 @@ function Hero({ ready }) {
             </Magnetic>
           </motion.div>
         </motion.div>
-        <motion.div className="z-[2] flex-1 flex justify-center">
-          <TerminalCard />
-        </motion.div>
+        <motion.div
+  className="z-[2] flex-1 flex justify-center"
+  initial={{ opacity: 0, x: -50 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.6, ease: "easeOut" }}
+>
+  <TerminalCard />
+</motion.div>
       </motion.div>
 
 
@@ -805,16 +767,16 @@ function Projects() {
             <BorderGlow
               edgeSensitivity={30}
               glowColor="40 80 80"
-              backgroundColor="#120F17"
+              backgroundColor=""
               borderRadius={28}
               glowRadius={40}
               glowIntensity={1}
               coneSpread={25}
               animated={false}
-              colors={['#a7f3d0', '#a7f3d0', '#a7f3d0']}
+              colors={['#7dd3fc', '#7dd3fc', '#7dd3fc']}
             >
               <SpotlightCard className="project-card" spotlightColor="rgba(175, 255, 175, 0.1)">
-                <div className="flex-3 flex flex-col gap-5 p-12">
+                <div className="flex-3 flex flex-col bg-[#120F17]/30 gap-5 p-12">
                   <div>
                     <p className="project-title">
                       {title}
@@ -854,7 +816,7 @@ function Projects() {
                     </a>
                   </div>
                 </div>
-                <div className="z-[2] flex-2 ml-0 m-5">
+                <div className="z-[2] flex-2 ml-0 m-5 bg-transparent">
                   <img src={image} className="h-full object-cover rounded-3xl shadow-xl/20" alt={title} />
                 </div>
               </SpotlightCard>
@@ -1053,7 +1015,7 @@ function Experience() {
 
   return (
     <section id="experience" className="section">
-      <SectionHeader index="05" kicker="Journey" title="Where I've made an impact." />
+      <SectionHeader index="05" kicker="Journey" title="Where I'm buiding my foundation." />
       <div className="timeline" ref={ref}>
         <div className="timeline-rail" aria-hidden>
           <motion.div className="timeline-rail-fill" style={{ scaleY: lineScale }} />
@@ -1088,12 +1050,25 @@ function Experience() {
 
 function Contact() {
   const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
 
-  const submit = (e) => {
+  const form = useRef();
+
+  const sendEmail = (e) => {
     e.preventDefault();
-    // Wire this to your email service / API route.
-    setSent(true);
+
+    emailjs.sendForm('service_claubwb', 'template_s4hpigh', form.current, {
+      publicKey: 'npOX6pG8evuEOi1eN',
+    })
+      .then(
+        () => {
+          console.log('SUCCESS!');
+          console.log(form);
+          setSent(true);
+        },
+        (error) => {
+          console.log('FAILED...', error.text);
+        },
+      );
   };
 
   return (
@@ -1137,39 +1112,35 @@ function Contact() {
               <motion.form
                 key="form"
                 className="contact-form"
-                onSubmit={submit}
+                onSubmit={sendEmail}
+                ref={form}
                 initial={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
               >
                 <div className="field">
                   <label htmlFor="name">Name</label>
                   <input
-                    id="name"
+                    name="name"
+                    type="text"
                     required
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Ada Lovelace"
+                    placeholder="Mark Scott."
                   />
                 </div>
                 <div className="field">
                   <label htmlFor="email">Email</label>
                   <input
-                    id="email"
+                    name="email"
                     type="email"
                     required
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="you@company.com"
                   />
                 </div>
                 <div className="field">
                   <label htmlFor="message">Message</label>
                   <textarea
-                    id="message"
+                    name="message"
                     required
                     rows={4}
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Tell me about it…"
                   />
                 </div>
@@ -1271,7 +1242,7 @@ function Nav() {
           ))}
         </nav>
         <a href={DATA.resumeUrl} className="nav-resume" data-cursor="hover">
-          Résumé
+          Resume
         </a>
       </motion.header>
       <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden />

@@ -149,7 +149,7 @@ const BorderGlow = ({
       onPointerMove={handlePointerMove}
       onPointerEnter={() => setIsHovered(true)}
       onPointerLeave={() => setIsHovered(false)}
-      className={`relative grid isolate border border-white/15 ${className}`}
+      className={`relative grid isolate border  border-white/15 ${className}`}
       style={{
         background: backgroundColor,
         borderRadius: `${borderRadius}px`,
@@ -219,7 +219,7 @@ const BorderGlow = ({
             boxShadow: buildBoxShadow(glowColor, glowIntensity),
           }} />
       </span>
-      <div className="flex flex-col relative overflow-auto z-[1]">
+      <div className="flex flex-col relative bg-[#120F17]/10 overflow-auto z-[1]">
         {children}
       </div>
     </div>
