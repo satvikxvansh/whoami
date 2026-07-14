@@ -9,6 +9,7 @@ import BorderGlow from '../BorderGlow';
 import RotatingText from '../RotatingText'
 import { motion } from "framer-motion";
 
+import HeroSection from "../Hero/HeroSection"
 import ShinyText from '../ShinyText';
 import GradientText from '../GradientText';
 
@@ -148,73 +149,7 @@ function Home() {
   return (
     <>
       {/* Home Section */}
-      <div id="home" className="mt-4 flex justify-evenly">
-        <div className="z-1 flex justify-center items-center content-center h-[90vh] flex-3">
-
-          <motion.div
-            className="flex flex-col justify-center"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {/* Rotating text */}
-            <motion.div variants={fadeUpVariants}>
-              <RotatingText
-                texts={['Hi!', 'Hi There!', 'Hello!', 'Namaste!']}
-                mainClassName="px-2 sm:px-2 md:px-3 bg-green-400 text-black overflow-hidden py-0.5 sm:py-1 md:py-2 rounded-lg text-8xl font-bold"
-                staggerFrom="last"
-                initial={{ y: "100%" }}
-                animate={{ y: 0 }}
-                exit={{ y: "-120%" }}
-                staggerDuration={0.025}
-                splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1 md:pb-1"
-                transition={{ type: "spring", damping: 30, stiffness: 400 }}
-                rotationInterval={2000}
-                splitBy="characters"
-                auto
-                loop
-              />
-              <br />
-            </motion.div>
-
-            {/* Name heading */}
-            <motion.div variants={fadeUpVariants}>
-              <h1 className="lg:text-6xl md:text-5xl xl:text-8xl font-bold py-3 bg-linear-[160deg] from-gray-50 to-gray-400 inline-block text-transparent bg-clip-text font-inter">
-                This is Satvik Vansh
-                <span className="text-yellow-300 text-8xl">.</span>
-              </h1>
-            </motion.div>
-
-            {/* Description */}
-            <motion.div className="flex items-center" variants={fadeInVariants}>
-              <p className="text-white bg-clip-text text-xl text-l font-thin font-inter">
-                Full Stack Developer with expertise in{" "}
-                <span className="font-light italic">React.js, Node.js, and responsive UI design</span>.{" "}
-                <br />
-                Specializing in scalable web solutions and available for hire for challenging development roles.
-              </p>
-            </motion.div>
-
-            {/* Buttons */}
-            <motion.div className="pt-10 flex justify-center" variants={buttonVariants}>
-              <a id="resume"
-                className="relative overflow-hidden p-3 px-5 mr-5 rounded-sm bg-blue-600 text-white font-space hover:bg-blue-500 transition-all duration-200 hover:shadow-lg shadow-blue-500/50 shadow-custom-top"
-                href="https://drive.google.com/file/d/1LeLq59Uku58oaQ9z7X1FJZSOr1KH2xgr/view?usp=drive_link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Find my Resume
-              </a>
-              <a href="#contact"
-                className="relative flex items-center text-white p-3 px-5 ml-3 cursor-pointer rounded-sm border-white/20 border-1 font-space transition-all duration-200 hover:bg-green-400/10 hover:border-white/40"
-              >
-                Contact Me
-              </a>
-            </motion.div>
-          </motion.div>
-
-        </div>
-      </div>
+      <HeroSection/>
 
       {/* Skills Section */}
       <div id="skills">
