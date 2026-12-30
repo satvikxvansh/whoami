@@ -24,7 +24,7 @@ export default function Activity() {
         <p className="big-line">
           i ship code as <Handle id="github" icon="github" handle={GITHUB.handle} {...picks} /> and have solved{' '}
           {LEETCODE.solved} leetcode problems as <Handle id="leetcode" icon="sword" handle={LEETCODE.handle} {...picks} />.{' '}
-          {LEETCODE.streak}-day streak, still going.
+          longest streak: {LEETCODE.streak} days.
         </p>
         <ul className="activity-rows" key={view}>
           {view === 'leetcode'

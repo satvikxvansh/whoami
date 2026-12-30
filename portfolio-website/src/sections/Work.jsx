@@ -48,13 +48,6 @@ const ART = {
       ))}
     </g>
   ),
-  keys: (
-    <g fill="none" stroke="currentColor" strokeWidth="26" strokeLinecap="round">
-      {[130, 330, 530, 730, 930].map((x) => (
-        <path key={x} d={`M${x} 400v130M${x - 56} 432l112 66M${x + 56} 432l-112 66`} />
-      ))}
-    </g>
-  ),
 }
 
 function Poster({ project, index, active, onPick }) {

@@ -31,9 +31,10 @@ export const NAV = [
 ]
 
 // Words with an `icon` get an animated pixel icon in front of them.
+// These icons also move on hover: servers, chat, flag, bulb, rocket.
 export const HEADLINE = [
-  [{ text: 'i' }, { text: 'built' }, { text: 'github-gpt', icon: 'chat' }],
-  [{ text: 'and' }, { text: 'a' }, { text: 'live' }, { text: 'typing racer.', icon: 'flag' }],
+  [{ text: 'software' }, { text: 'engineer,' }],
+  [{ text: 'backend', icon: 'servers' }, { text: 'and' }, { text: 'applied ai.', icon: 'chat' }],
 ]
 
 export const BIO = {
@@ -142,30 +143,12 @@ export const PROJECTS = [
     ink: '#f2f5ff',
     art: 'graph',
   },
-  {
-    id: 'password-generator',
-    name: 'password generator',
-    title: 'Password Generator',
-    tagline: 'q}R@oZlr#GV,\nbut yours.',
-    line: 'makes passwords as long and as strange as you want them.',
-    details: [
-      'a customizable generator in react with selectable character sets: letters, numbers and symbols.',
-      'gives people control over what goes in, improving password strength by 80% over static generators.',
-    ],
-    tags: ['react', 'tailwind'],
-    live: '',
-    code: 'https://github.com/satvikxvansh/password-generator',
-    image: '/pr1.png',
-    colour: '#ff9fc4',
-    ink: '#2b0716',
-    art: 'keys',
-  },
 ]
 
 export const PASSES = [
-  { icon: 'trophy', big: '1840', title: 'leetcode rating', detail: 'earned one contest at a time', foot: '@satvikxvansh', colour: '#cf1030', ink: '#fff3e2' },
-  { icon: 'sword', big: '1207', title: 'codeforces rating', detail: 'still climbing', foot: 'pupil', colour: '#ffb52e', ink: '#1f1503' },
-  { icon: 'bulb', big: '900+', title: 'problems solved', detail: 'dsa and competitive programming, across platforms', foot: 'since 2023', colour: '#2f5bff', ink: '#f2f5ff' },
+  { icon: 'trophy', big: '1858', title: 'leetcode rating', detail: 'knight, top 6.3% of contestants', foot: '@satvikxvansh', colour: '#cf1030', ink: '#fff3e2' },
+  { icon: 'sword', big: '1278', title: 'codeforces rating', detail: 'still climbing', foot: 'pupil', colour: '#ffb52e', ink: '#1f1503' },
+  { icon: 'bulb', big: '1000+', title: 'problems solved', detail: 'dsa and competitive programming, across platforms', foot: 'since 2023', colour: '#2f5bff', ink: '#f2f5ff' },
   { icon: 'flame', big: '50+', title: 'contests entered', detail: 'against the clock', foot: 'and counting', colour: '#9be7d8', ink: '#06251f' },
 ]
 
@@ -173,12 +156,12 @@ export const GITHUB = { handle: 'satvikxvansh' }
 
 export const LEETCODE = {
   handle: 'satvikxvansh',
-  solved: 742, // DUMMY: confirm
-  streak: 128, // DUMMY: confirm, in days
+  solved: 707,
+  streak: 80, // longest ever, in days
   breakdown: [
-    { label: 'easy', value: 220, total: 850, colour: '#1c9a5b' }, // DUMMY: confirm
-    { label: 'medium', value: 410, total: 1750, colour: '#e08a12' }, // DUMMY: confirm
-    { label: 'hard', value: 112, total: 600, colour: '#cf1030' }, // DUMMY: confirm
+    { label: 'easy', value: 221, total: 983, colour: '#1c9a5b' },
+    { label: 'medium', value: 421, total: 2168, colour: '#e08a12' },
+    { label: 'hard', value: 65, total: 1006, colour: '#cf1030' },
   ],
 }
 
@@ -202,9 +185,9 @@ export const JOURNEY = [
     title: 'learning to solve things quickly',
     place: 'leetcode, codeforces and friends',
     points: [
-      'solved 900+ dsa and competitive programming problems.',
+      'solved 1000+ dsa and competitive programming problems.',
       'took part in 50+ contests to sharpen problem-solving under pressure.',
-      'rated 1840 on leetcode and 1207 on codeforces.',
+      'knight on leetcode (1858), pupil on codeforces (1278).',
     ],
     says: 'satvik dreams in o(log n).',
     colour: '#ffb52e',
@@ -259,16 +242,18 @@ export const TOOLS = [
 export const FUNDAMENTALS =
   'and underneath it all: data structures & algorithms, operating systems, dbms, oop, system design and computer networks.'
 
-// DUMMY: swap in a song you actually have on repeat.
 export const SONG = {
   line: 'on loop until the tests pass',
-  title: 'your song here',
-  artist: 'your artist here',
-  href: 'https://open.spotify.com',
+  title: 'earrings',
+  artist: 'malcolm todd',
+  href: 'https://open.spotify.com/track/0eAuGrXyGFYwur9ARUe7LJ',
 }
 
 // `w` and `h` are the spine size in pixels. The last book is the one that rests open.
 export const BOOKS = [
+  { title: 'introduction to algorithms', author: 'clrs', colour: '#b8322a', ink: '#fff1df', w: 46, h: 244 }, // DUMMY
+  { title: 'the pragmatic programmer', author: 'hunt, thomas', colour: '#efe6d2', ink: '#3a2415', w: 34, h: 226 }, // DUMMY
+  { title: 'designing data-intensive applications', author: 'kleppmann', colour: '#2b2f77', ink: '#eceeff', w: 42, h: 238 }, // DUMMY
   { title: 'the alchemist', author: 'paulo coelho', colour: '#e39a1f', ink: '#2a1503', w: 42, h: 222 },
   { title: '1984', author: 'george orwell', colour: '#12100e', ink: '#ff6b5e', w: 46, h: 236 },
   { title: 'white nights', author: 'fyodor dostoevsky', colour: '#dfe6f2', ink: '#1d2c52', w: 32, h: 208 },
@@ -280,7 +265,7 @@ export const BOOKS = [
 export const TERMINAL = [
   {
     cmd: 'whoami',
-    out: [['satvik vansh, aspiring software engineer', 'strong'], ['dsa, full-stack, systems at scale', 'dim']],
+    out: [['satvik vansh, software engineer', 'strong'], ['backend, applied ai, full-stack', 'dim']],
   },
   {
     cmd: 'cat skills.json',
@@ -294,7 +279,7 @@ export const TERMINAL = [
   },
   {
     cmd: 'ls projects',
-    out: [['github-gpt  typing-racer', 'strong'], ['codefolio  canteeniq', 'dim'], ['graph-visualizer  password-generator', 'dim']],
+    out: [['github-gpt  typing-racer', 'strong'], ['codefolio  canteeniq', 'dim'], ['graph-visualizer', 'dim']],
   },
   {
     cmd: 'echo $STATUS',
