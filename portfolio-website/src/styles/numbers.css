@@ -1,0 +1,66 @@
+.passes {
+  display: flex;
+  gap: 16px;
+  margin-inline: -20px;
+  padding: 0 20px 30px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.passes::-webkit-scrollbar { display: none; }
+.passes li { flex: 0 0 236px; scroll-snap-align: center; }
+
+.pass { position: relative; padding-top: 100px; color: var(--pass-ink); transform-origin: 50% 0; }
+.pass-strap {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 118px;
+  background: color-mix(in srgb, var(--pass) 82%, #000);
+  -webkit-mask-image: linear-gradient(#0000, #000 60%);
+  mask-image: linear-gradient(#0000, #000 60%);
+}
+.pass-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 336px;
+  padding: 50px 20px 20px;
+  border-radius: 20px;
+  background: var(--pass);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.pass-slot { position: absolute; top: 14px; left: calc(50% - 22px); width: 44px; height: 11px; border-radius: 6px; background: var(--background); }
+.pass-card b { margin-block: 18px 8px; font-size: 52px; font-weight: 600; line-height: .92; letter-spacing: -.06em; }
+.pass-title { font-weight: 600; }
+.pass-detail { margin-top: 4px; }
+.pass-foot { margin-top: auto; }
+
+@media (min-width: 768px) {
+  .passes { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; overflow: visible; }
+}
+@media (min-width: 768px) and (max-width: 960px) {
+  .passes { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+}
+
+@keyframes sway {
+  0% { rotate: -5deg; }
+  22% { rotate: 3.4deg; }
+  44% { rotate: -2deg; }
+  66% { rotate: 1deg; }
+  84% { rotate: -.4deg; }
+}
+@keyframes swing {
+  14% { rotate: 4deg; }
+  36% { rotate: -2.6deg; }
+  58% { rotate: 1.4deg; }
+  80% { rotate: -.5deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-ready] [data-reveal=pass]:not([data-shown]) { opacity: 0; translate: 0 -40px; }
+  [data-reveal=pass][data-shown] .pass { animation: sway 2.6s ease-out calc(var(--i) * 90ms); }
+  .passes li .pass:hover { animation: swing 2.2s ease-out; }
+}

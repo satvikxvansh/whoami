@@ -1,0 +1,46 @@
+.big-line { max-width: 21em; font-size: clamp(30px, 4.5vw, 54px); font-weight: 500; line-height: 1.16; letter-spacing: -.05em; }
+.handle { letter-spacing: inherit; font-weight: inherit; line-height: inherit; transition: color .18s ease-out; overflow-wrap: anywhere; text-align: left; }
+.handle .px { display: inline-block; margin-right: .16em; vertical-align: -.07em; }
+.handle[aria-pressed=true] { color: var(--accent); }
+
+.activity-rows { min-height: 172px; margin-top: 36px; }
+.activity-rows a { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 8px; font-size: 18px; letter-spacing: -.015em; }
+.activity-rows a:hover .row-name { text-decoration: underline; text-underline-offset: 4px; }
+.row-name { min-width: 72px; }
+.row-count { min-width: 104px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.row-count b { font-weight: 600; }
+.blocks { display: grid; flex: 1; grid-template-columns: repeat(24, 1fr); gap: 3px; max-width: 520px; }
+.blocks i { height: 16px; border-radius: 3px; background: var(--level-0); }
+.blocks i[data-on] { background: var(--c); }
+
+.graph { margin-top: 40px; }
+.graph-loading { height: 184px; }
+.graph-scroll { container-type: inline-size; margin-top: 20px; overflow: hidden; }
+.graph-body { --pitch: max(14px, calc((100cqw + 3px) / var(--weeks))); position: relative; float: right; width: calc(var(--weeks) * var(--pitch) - 3px); }
+.graph-months { position: relative; height: 22px; color: var(--muted); font-size: 13px; line-height: 1; }
+.graph-months span { position: absolute; left: calc(var(--at) * var(--pitch)); }
+.graph-cells { display: grid; grid-template-columns: repeat(var(--weeks), calc(var(--pitch) - 3px)); grid-auto-rows: calc(var(--pitch) - 3px); gap: 3px; }
+.graph-cells i { border-radius: 3px; background: var(--level-0); }
+.graph-cells i:hover { outline: 1px solid var(--foreground); outline-offset: 1px; }
+.graph-cells [data-level="1"] { background: var(--level-1); }
+.graph-cells [data-level="2"] { background: var(--level-2); }
+.graph-cells [data-level="3"] { background: var(--level-3); }
+.graph-cells [data-level="4"] { background: var(--level-4); }
+
+@media (max-width: 767px) {
+  /* The latest weeks stay in view; older ones fade off the left edge. */
+  .graph-scroll { -webkit-mask-image: linear-gradient(to right, #0000, #000 32px); mask-image: linear-gradient(to right, #0000, #000 32px); }
+  .activity-rows a { gap: 14px; font-size: 16px; }
+  .blocks { gap: 2px; }
+  .blocks i { height: 12px; border-radius: 2px; }
+  .row-name { min-width: 60px; }
+}
+
+@keyframes cell-in {
+  from { opacity: 0; scale: .5; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .activity-rows li { animation: word-in .45s var(--focus) calc(var(--i) * 45ms) backwards; }
+  .blocks i[data-on] { animation: cell-in .3s var(--out) calc(var(--n) * 22ms + var(--i) * 45ms) backwards; }
+  .graph-cells i { animation: cell-in .35s var(--out) calc(var(--d) * 1ms) backwards; }
+}
