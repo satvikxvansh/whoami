@@ -1,0 +1,99 @@
+.hero { padding-top: 148px; }
+
+.display {
+  font-size: clamp(2.375rem, .9rem + 5.1vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  text-wrap: pretty;
+}
+.display-line { display: block; }
+.act { display: inline-block; white-space: nowrap; }
+.act .px { display: inline-block; margin-right: .15em; vertical-align: -.1em; }
+
+.hero-intro { margin-top: 48px; }
+.hero-who { display: flex; align-items: center; gap: 16px; align-self: start; }
+.hero-face { flex: none; width: 64px; height: 64px; overflow: hidden; border-radius: 14px; }
+.hero-face img { width: 100%; height: 100%; object-fit: cover; }
+.hero-name { font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -.02em; }
+.hero-place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A little sky: sun and moon ride opposite ends of a wheel that turns once a day. */
+.dial {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #8fc7f2;
+}
+.dial[data-night] { background: #1c2547; }
+.dial > span { position: absolute; inset: -6px; top: 4px; bottom: -16px; }
+.dial i { position: absolute; left: 50%; width: 9px; height: 9px; border-radius: 50%; translate: -50%; }
+.dial-sun { top: 0; background: #ffc42e; }
+.dial-moon { bottom: 0; background: #f3efe0; }
+
+.socials { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 20px 0 0 -8px; }
+.socials :is(a, button) {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  transition: scale .15s var(--out);
+}
+.socials :is(a, button):active { scale: .92; }
+.socials .resume { display: flex; gap: 8px; width: auto; margin-left: 8px; }
+
+@media (min-width: 768px) {
+  .hero { padding-top: clamp(116px, 20svh, 200px); }
+  .hero-intro { margin-top: clamp(36px, 6svh, 64px); }
+}
+
+@keyframes hunt {
+  0% { opacity: 0; filter: blur(22px); }
+  55% { opacity: 1; filter: blur(3px); }
+  72% { filter: blur(6px); }
+}
+@keyframes rise {
+  from { opacity: 0; filter: blur(9px); translate: 0 22px; }
+}
+@keyframes glow {
+  30%, 70% { filter: drop-shadow(0 0 .22em #ffc42e); rotate: -8deg; }
+  50% { filter: drop-shadow(0 0 .1em #ffc42e); rotate: 8deg; }
+}
+@keyframes chatter {
+  25%, 75% { scale: 1.14; rotate: -7deg; }
+  50% { scale: 1; rotate: 3deg; }
+}
+@keyframes wave {
+  25%, 75% { rotate: 13deg; }
+  50% { rotate: -9deg; }
+}
+@keyframes launch {
+  12% { translate: 0 .06em; }
+  45% { translate: 0 -1.3em; opacity: 0; }
+  46% { translate: 0 1.1em; opacity: 0; }
+}
+@keyframes grow {
+  35% { scale: 1.32; }
+  65% { scale: .92; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .focus-word { display: inline-block; white-space: pre; animation: hunt 1.4s var(--focus) calc(.1s + var(--at) * 75ms) backwards; }
+  .rise { animation: rise 1.2s var(--focus) calc(.55s + var(--d) * .2s) backwards; }
+  .act-bulb:hover > .px { animation: glow .9s ease-in-out; }
+  .act-chat:hover > .px { animation: chatter .7s ease-in-out; transform-origin: 20% 100%; }
+  .act-flag:hover > .px { animation: wave .9s ease-in-out; transform-origin: 5% 100%; }
+  .act-rocket:hover > .px { animation: launch .95s var(--out); }
+  .act-servers:hover > .px { animation: grow .7s ease-in-out; transform-origin: 50% 100%; }
+}

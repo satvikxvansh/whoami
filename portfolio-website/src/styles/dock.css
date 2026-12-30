@@ -1,0 +1,142 @@
+.dock { position: fixed; z-index: 70; inset: 0 0 auto; height: 0; }
+
+/* Page text dissolves before it reaches the mascot. */
+.dock-fog {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 76px;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(#000 40%, #0000);
+  mask-image: linear-gradient(#000 40%, #0000);
+  transition: height .35s var(--focus);
+}
+.dock[data-open=true] .dock-fog { height: 112px; background: color-mix(in srgb, var(--background) 60%, transparent); }
+
+.dock-face {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 50%;
+  padding: 2px 8px 6px;
+  border-radius: 24px;
+  translate: -50%;
+  transition: scale .35s var(--spring);
+}
+.dock-face:hover { scale: 1.1; }
+.dock-face:active { scale: .94; }
+
+.mascot { overflow: visible; }
+.mascot-body { fill: #cf1030; }
+.mascot-shade { fill: #9c0a22; opacity: .55; }
+.mascot-edge { transform-origin: 54px 30px; }
+.mascot-edge path { stroke: #9c0a22; stroke-width: 5; stroke-linecap: round; }
+.mascot-edge circle { fill: #cf1030; stroke: #9c0a22; stroke-width: 4; }
+.mascot-lids { transform-origin: 50px 62px; }
+.mascot-lids ellipse { fill: #fff8ec; }
+.mascot-pupils { fill: #1b1012; translate: calc(var(--gx, 0) * 5.5px) calc(var(--gy, 0) * 7px); }
+.mascot-mouth { fill: none; stroke: #4d0712; stroke-width: 4; stroke-linecap: round; }
+
+/* Crimson on the crimson floor needs an outline to stay visible. */
+.dock[data-section=contact] :is(.mascot-body, .mascot-edge circle) { stroke: #fff8ec; stroke-width: 4; }
+
+.dock-words { pointer-events: none; }
+.dock-words button {
+  color: var(--foreground);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  transition: color .15s, opacity .2s ease-out, filter .25s ease-out;
+}
+.dock-words button[aria-current] { color: var(--accent); }
+.dock[data-open=true] .dock-words { pointer-events: auto; }
+.dock[data-open=false] .dock-words button { opacity: 0; filter: blur(12px); }
+
+.bubble {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  width: max-content;
+  max-width: min(460px, 100vw - 40px);
+  padding: 9px 17px 11px;
+  border-radius: 20px;
+  background: var(--bubble);
+  box-shadow: var(--bubble-shadow);
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: -.02em;
+  translate: -50%;
+  transform-origin: 50% -20px;
+  transition: opacity .25s ease-out, filter .3s ease-out, transform .45s var(--spring), visibility .3s;
+}
+.bubble[data-hidden] { visibility: hidden; opacity: 0; filter: blur(8px); transform: translateY(-20px) scale(.7); }
+.bubble i {
+  display: inline-block;
+  width: .55em;
+  height: .55em;
+  margin-left: .35em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (min-width: 941px) {
+  .dock-words {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 84px;
+    width: min(1080px, 100vw - 32px);
+    translate: -50%;
+  }
+  .dock-words > div { display: flex; --from: -1; }
+  .dock-words > div:first-child { --from: 1; justify-content: flex-end; }
+  .dock-words button { padding: 9px 13px; font-size: 20px; line-height: 26px; }
+  .dock-words:has(button:hover) button:not(:hover) { opacity: .5; filter: blur(1.2px); }
+}
+
+/* Small screens: the words fill the page. */
+@media (max-width: 940px) {
+  .dock-words {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 60px;
+    background: color-mix(in srgb, var(--background) 82%, transparent);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    transition: opacity .3s ease-out, visibility .3s;
+  }
+  .dock[data-open=false] .dock-words { visibility: hidden; opacity: 0; }
+  .dock-words > div { display: grid; justify-items: center; }
+  .dock-words button { padding: 6px 20px; font-size: clamp(28px, 5.6svh, 40px); line-height: 1.15; }
+  .dock-words .dock-theme { margin-top: 18px; color: var(--muted); font-size: 22px; }
+}
+
+@keyframes dock-word {
+  from { opacity: 0; filter: blur(14px); translate: calc(var(--from, 0) * (34px + var(--i) * 34px)) 0; }
+}
+@keyframes mascot-blink {
+  0%, 95%, 100% { scale: 1; }
+  97.5% { scale: 1 .08; }
+}
+@keyframes edge-wobble {
+  20% { rotate: 16deg; }
+  45% { rotate: -11deg; }
+  70% { rotate: 6deg; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dock[data-open=true] .dock-words button { animation: dock-word .5s var(--focus) calc(var(--i) * 40ms) backwards; }
+  .bubble span { animation: word-in .4s var(--focus) backwards; }
+  .bubble i { animation: blink 1s steps(2, end) 3; }
+  .mascot-lids { animation: mascot-blink 5.2s linear infinite; }
+  .mascot-pupils { transition: translate .15s ease-out; }
+  :is(.dock-face, .floor-mascot, .sheet):hover .mascot-edge { animation: edge-wobble .9s ease-out; }
+}

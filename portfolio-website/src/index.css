@@ -1,12 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 @import "tailwindcss";
-
-@theme {
-  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-space: "Space Mono", ui-sans-serif, system-ui, sans-serif;
-  
-}
-
-body{
-    background-color: black;
-}
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/dock.css";
+@import "./styles/hero.css";
+@import "./styles/work.css";
+@import "./styles/numbers.css";
+@import "./styles/activity.css";
+@import "./styles/journey.css";
+@import "./styles/stack.css";
+@import "./styles/shelf.css";
+@import "./styles/contact.css";

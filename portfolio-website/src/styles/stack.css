@@ -1,0 +1,4 @@
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 30px 12px; }
+.tool { display: inline-flex; align-items: center; gap: 13px; font-size: 16px; line-height: 1.2; letter-spacing: -.01em; }
+.tool .px { width: 36px; height: 36px; }
+.fundamentals { margin-top: 48px; }

@@ -1,0 +1,37 @@
+:root {
+  --background: #f5f3ee;
+  --foreground: #1b1916;
+  --muted: #6a645a;
+  --border: #dedad0;
+  --accent: #cf1030;
+  --bubble: #fff;
+  --bubble-shadow: 0 1px 2px #3c2d1914, 0 8px 24px -10px #3c2d1933;
+  --level-0: #e9e5dc;
+  --level-1: #f0c3c4;
+  --level-2: #e4868d;
+  --level-3: #d64a5b;
+  --level-4: #b80f2b;
+
+  --font: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --hand: "Reenie Beanie", cursive;
+  --mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+
+  --focus: cubic-bezier(.2, .75, .2, 1);
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --spring: linear(0, .06, .2, .36, .53, .68, .8, .89, .955, 1, 1.024, 1.036, 1.038, 1.035, 1.03, 1.023, 1.017, 1.011, 1.006, 1.003, 1);
+}
+
+.dark {
+  --background: #131211;
+  --foreground: #edeae3;
+  --muted: #a19a8e;
+  --border: #34312e;
+  --accent: #f03350;
+  --bubble: #26221f;
+  --bubble-shadow: none;
+  --level-0: #24211f;
+  --level-1: #5a1a26;
+  --level-2: #8f2236;
+  --level-3: #c92b45;
+  --level-4: #ff5a72;
+}
